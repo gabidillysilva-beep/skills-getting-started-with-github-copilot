@@ -38,6 +38,42 @@ activities = {
         "schedule": "Mondays, Wednesdays, Fridays, 2:00 PM - 3:00 PM",
         "max_participants": 30,
         "participants": ["john@mergington.edu", "olivia@mergington.edu"]
+    },
+    "Time de Futebol": {
+        "description": "Treinos e partidas para desenvolver habilidades de futebol",
+        "schedule": "Segundas e quartas, 15h30 às 17h",
+        "max_participants": 22,
+        "participants": []
+    },
+    "Basquete": {
+        "description": "Prática de basquete, trabalho em equipe e jogos competitivos",
+        "schedule": "Terças e quintas, 16h às 17h30",
+        "max_participants": 15,
+        "participants": []
+    },
+    "Teatro": {
+        "description": "Aulas de atuação, expressão artística e apresentações teatrais",
+        "schedule": "Quartas, 15h30 às 17h",
+        "max_participants": 18,
+        "participants": []
+    },
+    "Coral": {
+        "description": "Prática vocal e apresentações musicais em grupo",
+        "schedule": "Sextas, 15h30 às 17h",
+        "max_participants": 25,
+        "participants": []
+    },
+    "Clube de Ciências": {
+        "description": "Experimentos científicos e preparação para feiras de ciência",
+        "schedule": "Terças, 15h30 às 17h",
+        "max_participants": 16,
+        "participants": []
+    },
+    "Clube de Debate": {
+        "description": "Discussão de temas atuais e desenvolvimento de argumentação",
+        "schedule": "Sextas, 16h às 17h30",
+        "max_participants": 20,
+        "participants": []
     }
 }
 
@@ -61,6 +97,9 @@ def signup_for_activity(activity_name: str, email: str):
 
     # Get the specific activity
     activity = activities[activity_name]
+    # Validar se o aluno já está inscrito
+    if email in activity["participants"]:
+        raise HTTPException(status_code=400, detail="Aluno ja esta inscrito nesta atividade")
 
     # Add student
     activity["participants"].append(email)
